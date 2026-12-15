@@ -7,10 +7,8 @@
       <ShortcutTooltip text="mode" kbd="m" :enabled="show" @trigger="nextMode">
         <UTabs
           :items="modeItems"
-          v-model="
-            // syntax highlighting workaround
-            settings.mode as Mode
-          "
+          :model-value="settings.mode"
+          @update:model-value="setMode"
           :content="false"
           color="neutral"
         />
@@ -23,10 +21,8 @@
       >
         <UTabs
           :items="regionItems"
-          v-model="
-            // syntax highlighting workaround
-            settings.region as Region
-          "
+          :model-value="settings.region"
+          @update:model-value="setRegion"
           :content="false"
           color="neutral"
         />
@@ -48,6 +44,14 @@ const regionItems = regions.map((r) => ({ label: r, value: r }));
 defineProps<{
   show: boolean;
 }>();
+
+function setMode(value: string | number) {
+  settings.mode = value as Mode;
+}
+
+function setRegion(value: string | number) {
+  settings.region = value as Region;
+}
 
 function nextMode() {
   const index = modes.indexOf(settings.mode);
