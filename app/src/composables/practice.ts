@@ -91,6 +91,7 @@ export function usePractice(): Practice {
 
     answers.value.push({
       cca2: pairCursor.country.value.cca2,
+      answer: answer.answer,
       reaction_time: answer.reaction_time,
       typing_time: answer.typing_time,
       valid: answer.valid,

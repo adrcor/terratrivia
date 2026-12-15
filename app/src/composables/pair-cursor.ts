@@ -1,19 +1,7 @@
-import type { Country, Mode, Pair } from "@/types/common";
+import type { Country, Mode } from "@/types/common";
+import { newPair } from "@/utils/pair";
 import { err, ok, type Result } from "neverthrow";
 import { computed, ref } from "vue";
-
-function newPair(c: Country, m: Mode): Pair {
-  if (m === "capitals") {
-    return {
-      prompt: c.name,
-      expected: c.capital,
-    };
-  }
-  return {
-    prompt: c.flag,
-    expected: c.name,
-  };
-}
 
 export function usePairCursor() {
   const countries = ref<Array<Country> | null>(null);
