@@ -4,6 +4,7 @@
       ref="refInput"
       class="weight-bold h-12 w-full rounded-md px-4 text-center text-xl text-neutral-300 caret-neutral-300 outline-none"
       @blur="focus"
+      @paste.prevent
       v-model="message"
       placeholder=""
     />
@@ -59,6 +60,11 @@ watch(message, (newVal: string) => {
     message.value = "";
     return;
   }
+  // a leading whitespace is barely visible, and would invalidate the answer
+  if (newVal !== newVal.trimStart()) {
+    message.value = newVal.trimStart();
+    return;
+  }
   if (newVal.slice(-1) === "/") {
     hint.value = true;
     message.value = message.value.replace("/", "");
@@ -66,10 +72,12 @@ watch(message, (newVal: string) => {
   }
   showPrompt.value = false;
   schedulePrompt();
-  if (
-    reactionTime === 0 &&
-    normalize(newVal.charAt(0)) === normalize(props.expected.charAt(0))
-  ) {
+  // typing starts with the first character, and restarts if the input is cleared
+  if (newVal.length === 0) {
+    reactionTime = 0;
+    return;
+  }
+  if (reactionTime === 0) {
     reactionTime = Date.now() - startingTime;
   }
   if (normalize(newVal) === normalize(props.expected)) {
