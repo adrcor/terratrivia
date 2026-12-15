@@ -4,12 +4,14 @@ import { fromApi } from "@/utils/api";
 import { useLocalStorage } from "@vueuse/core";
 import { err, ok, type Result } from "neverthrow";
 import { defineStore } from "pinia";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 
 const apiClient = useApi();
 
 export const useGeoStore = defineStore("geo", () => {
   const countries = useLocalStorage<Array<Country>>("countries", []);
+  const syncFailed = ref(false);
+  const isReady = computed(() => countries.value.length > 0);
 
   const mapCountry = computed(() => {
     return countries.value.reduce(
@@ -22,9 +24,15 @@ export const useGeoStore = defineStore("geo", () => {
   });
 
   function sync() {
-    return fromApi(apiClient.geo.countries.$get()).map((data) => {
-      countries.value = data as Array<Country>;
-    });
+    syncFailed.value = false;
+    return fromApi(apiClient.geo.countries.$get())
+      .map((data) => {
+        countries.value = data as Array<Country>;
+      })
+      .mapErr((e) => {
+        syncFailed.value = true;
+        return e;
+      });
   }
 
   function getCountries(region: Region): Result<Array<Country>, string> {
@@ -44,6 +52,8 @@ export const useGeoStore = defineStore("geo", () => {
   }
 
   return {
+    isReady,
+    syncFailed,
     mapCountry,
     sync,
     getCountries,
