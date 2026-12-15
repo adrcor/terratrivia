@@ -53,9 +53,9 @@ export interface TrialHighscoresTable {
 }
 
 export interface CountryStats {
-  country: string;
+  country?: string; // legacy
   cca2: string;
-  answer: string;
+  answer?: string; // legacy
   reaction_time: number;
   wpm: number;
   count: number;

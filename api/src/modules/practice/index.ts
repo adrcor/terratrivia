@@ -13,9 +13,9 @@ const regionSchema = z.enum(["af", "am", "as", "eu", "oc", "world"]);
 const modeSchema = z.enum(["capitals", "flags"]);
 
 const countryStatsSchema = z.object({
-  country: z.string(),
+  country: z.string().optional(), // legacy, no longer sent by the app
   cca2: z.string(),
-  answer: z.string(),
+  answer: z.string().optional(), // legacy, no longer sent by the app
   reaction_time: z.int().min(0), // ms
   wpm: z.int().min(0),
   count: z.int().min(0),

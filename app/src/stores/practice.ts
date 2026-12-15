@@ -18,6 +18,7 @@ import type {
 } from "@/types/practice";
 import { fromApi } from "@/utils/api";
 import { wpm } from "@/utils/cpm";
+import { newCountryStats, normalizeUnit } from "@/utils/practice";
 import { weightedPick } from "@/utils/random";
 import { countryScore } from "@/utils/score";
 import { notifyError, notifySuccess } from "@/utils/toast";
@@ -32,21 +33,13 @@ export interface PracticeStore {
 
 function newPracticeUnit(mode: Mode, region: Region): PracticeUnit {
   const geoStore = useGeoStore();
-  const countries = geoStore
-    .getCountries(region)
-    ._unsafeUnwrap()
-    .sort((a: Country, b: Country) => a.cca2.localeCompare(b.cca2));
+  const countries = [...geoStore.getCountries(region)._unsafeUnwrap()].sort(
+    (a: Country, b: Country) => a.cca2.localeCompare(b.cca2),
+  );
   const countryStats: Record<string, CountryStats> = {};
 
   for (const country of countries) {
-    countryStats[country.cca2] = {
-      country: country.name,
-      cca2: country.cca2,
-      answer: country.capital,
-      reaction_time: 0,
-      wpm: 0,
-      count: 0,
-    };
+    countryStats[country.cca2] = newCountryStats(country.cca2);
   }
   return {
     region: region,
@@ -66,11 +59,20 @@ export const usePracticeStore = defineStore("practice", () => {
   const summary = ref<UnitSummary | null>(null);
 
   function get(mode: Mode, region: Region): PracticeUnit {
-    if (!units.value[`${mode}:${region}`]) {
-      units.value[`${mode}:${region}`] = newPracticeUnit(mode, region);
+    const key = `${mode}:${region}` as const;
+    if (!units.value[key]) {
+      units.value[key] = newPracticeUnit(mode, region);
     }
-    _computeSummary(units.value[`${mode}:${region}`]!);
-    return units.value[`${mode}:${region}`]!;
+    const unit = units.value[key]!;
+    _normalize(unit);
+    _computeSummary(unit);
+    return unit;
+  }
+
+  function _normalize(unit: PracticeUnit): void {
+    useGeoStore()
+      .getCountries(unit.region)
+      .map((countries) => normalizeUnit(unit, countries));
   }
 
   function getShuffledCountries(mode: Mode, region: Region) {
@@ -118,7 +120,7 @@ export const usePracticeStore = defineStore("practice", () => {
         ? Math.min(answer.reaction_time, REACTION_INVALID)
         : REACTION_INVALID;
       const answerWpm = answer.valid
-        ? wpm(answer.typing_time, stats.answer.length)
+        ? wpm(answer.typing_time, answer.answer.length)
         : WPM_INVALID;
 
       stats.reaction_time = Math.floor(
@@ -171,7 +173,8 @@ export const usePracticeStore = defineStore("practice", () => {
       average_wpm: 0,
     };
     let denominator = 0;
-    for (const stats of Object.values(unit.countryStats)) {
+    for (const cca2 of unit.countries) {
+      const stats = unit.countryStats[cca2];
       if (stats.count === 0) {
         continue;
       }
@@ -228,6 +231,7 @@ export const usePracticeStore = defineStore("practice", () => {
       .andTee(() => clear())
       .map((data) => {
         for (const unit of data) {
+          _normalize(unit);
           units.value[`${unit.mode}:${unit.region}`] = unit;
         }
       });
