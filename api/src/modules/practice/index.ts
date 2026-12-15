@@ -12,10 +12,8 @@ import { z } from "zod/v4";
 const regionSchema = z.enum(["af", "am", "as", "eu", "oc", "world"]);
 const modeSchema = z.enum(["capitals", "flags"]);
 
-const countryStatsSchema = z.object({
-  country: z.string(),
+const countryStatsSchema = z.strictObject({
   cca2: z.string(),
-  answer: z.string(),
   reaction_time: z.int().min(0), // ms
   wpm: z.int().min(0),
   count: z.int().min(0),
