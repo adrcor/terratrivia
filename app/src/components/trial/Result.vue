@@ -8,7 +8,8 @@
       <ShortcutTooltip text="metric" kbd="m" @trigger="nextMetric">
         <UTabs
           :items="metricItems"
-          v-model="keyMetric as KeyMetric"
+          :model-value="keyMetric"
+          @update:model-value="setMetric"
           :content="false"
           color="neutral"
         />
@@ -47,6 +48,10 @@ const metricItems = [
 ];
 
 const keyMetric = ref<KeyMetric>("total");
+
+function setMetric(value: string | number) {
+  keyMetric.value = value as KeyMetric;
+}
 
 function nextMetric() {
   const index = metricItems.map((m) => m.value).indexOf(keyMetric.value);

@@ -2,10 +2,8 @@
   <div class="flex w-full flex-1 flex-col items-center gap-8">
     <UTabs
       :items="tabs"
-      v-model="
-        // syntax highlighting workaround
-        activeTab as Tab
-      "
+      :model-value="activeTab"
+      @update:model-value="setTab"
       variant="link"
       size="xl"
       color="neutral"
@@ -38,10 +36,11 @@ const router = useRouter();
 const isTab = (value: unknown): value is Tab =>
   tabs.some((tab) => tab.value === value);
 
-const activeTab = computed<Tab>({
-  get: () => (isTab(route.query.tab) ? route.query.tab : "highscores"),
-  set: (tab) => {
-    router.push({ query: { ...route.query, tab } });
-  },
-});
+const activeTab = computed<Tab>(() =>
+  isTab(route.query.tab) ? route.query.tab : "highscores",
+);
+
+function setTab(tab: string | number) {
+  router.push({ query: { ...route.query, tab } });
+}
 </script>
