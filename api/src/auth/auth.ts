@@ -1,5 +1,6 @@
 import { pool } from "@/database/database";
-import { sendResetPasswordEmail } from "@/email";
+import { sendEmail } from "@/email";
+import { ResetPassword } from "@/email/templates/reset-password";
 import { API_URL, APP_URL, BETTER_AUTH_SECRET } from "@/env";
 import { betterAuth } from "better-auth";
 import { bearer } from "better-auth/plugins";
@@ -16,7 +17,7 @@ export const auth = betterAuth({
     sendResetPassword: async ({ user, url }) => {
       const parsed = new URL(url);
       parsed.searchParams.set("callbackURL", APP_URL + "/reset-password");
-      await sendResetPasswordEmail({ user, url: parsed.toString() });
+      await sendEmail(user.email, "Reset your password — TerraTrivia", ResetPassword({ url: parsed.toString() }));
     },
   },
   session: {
