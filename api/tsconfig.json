@@ -25,5 +25,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "cmd/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "cmd/**/*.ts", "db/**/*.ts"]
 }
