@@ -21,6 +21,8 @@ export const pool = new Pool({
   connectionString: DATABASE_URL,
 });
 
+pool.on("error", (e) => console.error(`database: ${e.message}`));
+
 if (DEBUG) {
   pool.on("connect", (client) => {
     const originalQuery = client.query.bind(client) as typeof client.query;

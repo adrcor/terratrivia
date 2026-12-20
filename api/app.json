@@ -1,0 +1,5 @@
+{
+  "healthchecks": {
+    "web": [{ "type": "startup", "name": "api", "path": "/", "port": 8000, "attempts": 10, "wait": 3 }]
+  }
+}
