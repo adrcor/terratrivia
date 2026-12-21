@@ -23,4 +23,4 @@ export const BETTER_AUTH_SECRET = env.BETTER_AUTH_SECRET;
 export const RESEND_API_KEY = env.RESEND_API_KEY || undefined;
 export const EMAIL_FROM = env.EMAIL_FROM;
 export const EMAIL_REPLY_TO = env.EMAIL_REPLY_TO;
-export const VERSION = "v1.3.2";
+export const VERSION = "v1.3.3";
