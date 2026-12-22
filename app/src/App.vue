@@ -26,7 +26,7 @@ import MergeModal from "@/components/MergeModal.vue";
 import NavigationBar from "@/components/navigation/NavigationBar.vue";
 import { useAuthStore } from "@/stores/auth";
 import { hasPendingData } from "@/utils/merge";
-import { syncAll } from "@/utils/sync";
+import { clearAll, syncAll } from "@/utils/sync";
 import Footer from "@/views/Footer.vue";
 import UApp from "@nuxt/ui/components/App.vue";
 import { ref, watch } from "vue";
@@ -37,6 +37,9 @@ const mergeOpen = ref(false);
 watch(
   () => auth.isAuthenticated,
   (next, prev) => {
+    if (prev && !next) {
+      clearAll();
+    }
     if (next && !prev && hasPendingData()) {
       mergeOpen.value = true;
     } else {

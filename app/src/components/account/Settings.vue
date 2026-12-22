@@ -100,7 +100,6 @@ import { useAuthStore } from "@/stores/auth";
 import { PRESETS, type PresetName } from "@/stores/constants";
 import { usePracticeStore } from "@/stores/practice";
 import { useSettingsStore } from "@/stores/settings";
-import { clearAll } from "@/utils/sync";
 import UButton from "@nuxt/ui/components/Button.vue";
 import UCollapsible from "@nuxt/ui/components/Collapsible.vue";
 import UInputNumber from "@nuxt/ui/components/InputNumber.vue";
@@ -136,7 +135,6 @@ function applyPreset(name: PresetName) {
 
 async function onLogout() {
   await auth.signOut();
-  clearAll();
   router.push({ name: "login" });
 }
 
