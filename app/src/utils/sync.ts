@@ -37,7 +37,6 @@ export async function syncAll() {
   }
   const unauthorizedErr = errors.find((e) => e.tag === "unauthorized");
   if (unauthorizedErr) {
-    authStore.clear();
     notifyError(unauthorizedErr);
     return;
   }
