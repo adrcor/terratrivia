@@ -2,7 +2,7 @@
   <div class="flex flex-col items-center justify-center gap-2">
     <template v-if="!submitted">
       <UForm
-        class="flex w-84 flex-col items-center justify-center gap-2 rounded-lg"
+        class="flex w-84 max-w-full flex-col items-center justify-center gap-2 rounded-lg"
         :schema="schema"
         :state="state"
         @submit="onSubmit"

@@ -1,30 +1,42 @@
 <template>
-  <UTooltip
-    :delay-duration="100"
-    :content="{ side: 'bottom' }"
-    :ui="{ content: 'h-fit text-sm font-mono' }"
-    :disable-closing-trigger="true"
-    :text="tooltip"
-    :disabled="!tooltip"
+  <UPopover
+    v-if="isTouch && tooltip"
+    :ui="{
+      content: 'h-fit rounded-sm px-2.5 py-1 font-mono text-sm shadow-sm',
+    }"
   >
-    <div
-      class="text-muted hover:text-default flex flex-row items-center gap-2 transition-colors duration-100"
-    >
-      <Icon :icon="icon" class="size-6" />
-      <div>
-        {{ label }}
-      </div>
-    </div>
-  </UTooltip>
+    <Metric :icon="icon" :label="label" />
+    <template #content>
+      <span class="text-neutral-200">{{ tooltip }}</span>
+    </template>
+  </UPopover>
+  <AppTooltip v-else :label="tooltip ?? ''" :delay="100" :disabled="!tooltip">
+    <Metric :icon="icon" :label="label" />
+  </AppTooltip>
 </template>
 
 <script setup lang="ts">
+import AppTooltip from "@/components/AppTooltip.vue";
 import { Icon } from "@iconify/vue";
-import UTooltip from "@nuxt/ui/components/Tooltip.vue";
+import UPopover from "@nuxt/ui/components/Popover.vue";
+import { useMediaQuery } from "@vueuse/core";
+import { h } from "vue";
 
 const props = defineProps<{
   icon: string;
   label: string;
   tooltip?: string;
 }>();
+
+const isTouch = useMediaQuery("(pointer: coarse)");
+
+const Metric = (p: { icon: string; label: string }) =>
+  h(
+    "div",
+    {
+      class:
+        "text-muted hover:text-default flex flex-row items-center gap-2 transition-colors duration-100",
+    },
+    [h(Icon, { icon: p.icon, class: "size-6" }), h("div", p.label)],
+  );
 </script>

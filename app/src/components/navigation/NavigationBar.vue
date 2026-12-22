@@ -18,7 +18,7 @@
   </nav>
   <nav
     v-else
-    class="group/nav flex w-full max-w-4xl flex-row items-center justify-between gap-8 p-8"
+    class="group/nav flex w-full max-w-4xl flex-row items-center justify-between gap-8 py-4 sm:p-8"
   >
     <HomeButton />
 
@@ -47,7 +47,7 @@ const { width } = useWindowSize();
 
 useKeydown({
   Escape: () => {
-    if (!status.running && route.name != "home") {
+    if (!status.running && !status.handlesEscape && route.name != "home") {
       router.push("/");
     }
   },

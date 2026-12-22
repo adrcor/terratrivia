@@ -1,27 +1,19 @@
 <template>
-  <div class="flex flex-col gap-2">
-    <input
-      ref="refInput"
-      class="weight-bold h-12 w-full rounded-md px-4 text-center text-xl text-neutral-300 caret-neutral-300 outline-none"
-      @blur="focus"
-      @paste.prevent
-      v-model="message"
-      placeholder=""
-    />
-    <div v-if="hint" class="self-center text-lg text-neutral-500">
-      {{ expected }}
-    </div>
-    <div
-      v-else
-      class="text-dimmed self-center text-lg transition-opacity duration-500"
-      :class="{ 'opacity-0': !showPrompt }"
-    >
-      <span
-        >press <span class="text-default font-bold">/</span> to reveal the
-        answer</span
-      >
-    </div>
-  </div>
+  <!-- not v-model: it waits for a keyboard's word in progress to be finished,
+  so some keyboards (Samsung) would only validate an answer after a space -->
+  <input
+    ref="refInput"
+    class="weight-bold h-12 w-full rounded-md px-4 text-center text-xl text-neutral-300 caret-neutral-300 outline-none"
+    @blur="focus"
+    @paste.prevent
+    :value="message"
+    @input="message = ($event.target as HTMLInputElement).value"
+    placeholder=""
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+  />
 </template>
 
 <script setup lang="ts">
@@ -35,8 +27,10 @@ let startingTime = 0;
 let reactionTime = 0;
 let totalTime = 0;
 let promptTimeout = 0;
-const hint = ref(false);
-const showPrompt = ref(false);
+const revealed = defineModel<boolean>("revealed", { default: false });
+const showRevealHint = defineModel<boolean>("showRevealHint", {
+  default: false,
+});
 
 const props = defineProps<{
   expected: string;
@@ -66,11 +60,11 @@ watch(message, (newVal: string) => {
     return;
   }
   if (newVal.slice(-1) === "/") {
-    hint.value = true;
+    revealed.value = true;
     message.value = message.value.replace("/", "");
     return;
   }
-  showPrompt.value = false;
+  showRevealHint.value = false;
   schedulePrompt();
   // typing starts with the first character, and restarts if the input is cleared
   if (newVal.length === 0) {
@@ -84,7 +78,7 @@ watch(message, (newVal: string) => {
     totalTime = Date.now() - startingTime;
     const inputResult: InputAnswer = {
       answer: props.expected,
-      valid: !hint.value,
+      valid: !revealed.value,
       reaction_time: reactionTime,
       typing_time: totalTime - reactionTime,
     };
@@ -109,8 +103,8 @@ function focus() {
 
 function reset() {
   message.value = "";
-  hint.value = false;
-  showPrompt.value = false;
+  revealed.value = false;
+  showRevealHint.value = false;
   startingTime = 0;
   reactionTime = 0;
   totalTime = 0;
@@ -123,7 +117,7 @@ function schedulePrompt() {
     return;
   }
   promptTimeout = window.setTimeout(() => {
-    showPrompt.value = true;
+    showRevealHint.value = true;
   }, 3000);
 }
 </script>

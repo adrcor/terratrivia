@@ -60,10 +60,12 @@
     <h2 class="weight-bold text-muted text-xl">practice settings</h2>
     <div class="ml-4 flex flex-col gap-4">
       <h3 class="weight-bold text-muted text-lg">reset practice</h3>
-      <div class="flex flex-row justify-between gap-2">
-        <Options :show="true" />
+      <div
+        class="flex flex-col items-center gap-4 sm:flex-row sm:justify-between sm:gap-2"
+      >
+        <Options />
         <UButton
-          class="self-end text-center"
+          class="text-center sm:self-end"
           @click="onResetPractice"
           color="error"
           >reset region + mode</UButton
