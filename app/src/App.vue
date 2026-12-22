@@ -1,5 +1,5 @@
 <template>
-  <UApp>
+  <UApp :toaster="{ position: isTouch ? 'top-center' : 'bottom-right' }">
     <div
       :class="[
         'flex flex-col items-center',
@@ -39,8 +39,8 @@ import { computed, ref, watch } from "vue";
 const auth = useAuthStore();
 const mergeOpen = ref(false);
 
-// fits the page above the keyboard on touch devices (iOS doesn't resize the page)
 const isTouch = useMediaQuery("(pointer: coarse)");
+// fits the page above the keyboard on touch devices (iOS doesn't resize the page)
 const viewport = useVisualViewport();
 const viewportStyle = computed(() =>
   isTouch.value
