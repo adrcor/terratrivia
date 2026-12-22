@@ -1,5 +1,7 @@
 <template>
-  <div class="flex h-40 flex-wrap content-start justify-center overflow-y-auto">
+  <div
+    class="flex max-h-80 flex-wrap content-start justify-center overflow-y-auto sm:h-40 sm:max-h-none"
+  >
     <CountrySquare
       v-for="sq in squares"
       :key="sq.cca2"

@@ -3,7 +3,7 @@
     <div
       v-if="practice.status.value === 'idle'"
       key="idle"
-      class="flex min-w-96 flex-col items-center justify-center gap-4"
+      class="flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:min-w-96"
     >
       <Options :show="true" />
       <Metrics :practice="practice" />
@@ -15,7 +15,7 @@
     <div
       v-else
       key="active"
-      class="flex min-w-96 flex-col items-center justify-center gap-2"
+      class="flex w-full flex-col items-center justify-center gap-2 sm:w-auto sm:min-w-96"
     >
       <Prompt
         :status="practice.status.value"

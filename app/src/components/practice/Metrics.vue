@@ -1,5 +1,7 @@
 <template>
-  <div class="flex w-full flex-row items-center justify-center gap-8">
+  <div
+    class="grid w-full grid-cols-3 justify-items-center gap-x-4 gap-y-2 sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-8"
+  >
     <SingleMetric
       icon="anron-gestalt:hashtag"
       :label="`${practice.unit.value.count}`"

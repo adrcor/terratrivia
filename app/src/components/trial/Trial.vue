@@ -6,7 +6,7 @@
     />
     <div
       v-else
-      class="flex min-w-96 flex-col items-center justify-center gap-2 text-white"
+      class="flex w-full flex-col items-center justify-center gap-2 text-white sm:w-auto sm:min-w-96"
     >
       <Options :show="trial.status.value === 'idle'" class="mb-4" />
       <Metrics

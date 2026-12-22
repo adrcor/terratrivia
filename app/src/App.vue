@@ -4,10 +4,12 @@
       :class="[
         'flex flex-col items-center',
         'min-h-screen select-none',
-        'weight-default bg-neutral-950 pl-4 font-mono text-white',
+        'weight-default bg-neutral-950 font-mono text-white sm:pl-4',
       ]"
     >
-      <div class="flex h-full w-full max-w-4xl flex-1 flex-col gap-8 px-8">
+      <div
+        class="flex h-full w-full max-w-4xl flex-1 flex-col gap-4 px-4 sm:gap-8 sm:px-8"
+      >
         <NavigationBar />
         <div
           class="flex h-full w-full flex-1 flex-col items-center justify-center"

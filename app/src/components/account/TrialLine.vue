@@ -9,7 +9,8 @@
     ]"
   >
     <div class="flex-3 text-center text-sm">
-      {{ formatDateTime(result.created) }}
+      <span class="sm:hidden">{{ formatShortDateTime(result.created) }}</span>
+      <span class="hidden sm:inline">{{ formatDateTime(result.created) }}</span>
     </div>
     <div class="flex-3 text-center text-sm">
       {{ result.region }} {{ result.mode }}
@@ -23,7 +24,11 @@
 
 <script setup lang="ts">
 import type { TrialResultSmall } from "@/types/trial";
-import { formatDateTime, formatSeconds } from "@/utils/time";
+import {
+  formatDateTime,
+  formatSeconds,
+  formatShortDateTime,
+} from "@/utils/time";
 
 const props = defineProps<{
   result: TrialResultSmall;

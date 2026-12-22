@@ -13,6 +13,11 @@ export default defineConfig({
       dts: false,
       ui: {
         colors: { primary: "terra", neutral: "neutral" },
+        // iOS zooms in on inputs smaller than 16px
+        input: { variants: { size: { md: { base: "text-base sm:text-sm" } } } },
+        inputNumber: {
+          variants: { size: { md: { base: "text-base sm:text-sm" } } },
+        },
         tabs: {
           compoundVariants: [
             {

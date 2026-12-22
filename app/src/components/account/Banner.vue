@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col items-center justify-center">
     <div
-      class="flex w-full flex-row items-center justify-center gap-8 rounded-lg"
+      class="flex w-full flex-col items-center justify-center gap-4 rounded-lg sm:flex-row sm:gap-8"
     >
       <Highscore
         key="total"
@@ -11,8 +11,12 @@
         :time="totalCapitalTime"
         :to="null"
       />
-      <div class="mx-4 my-2 w-1 self-stretch rounded-full bg-neutral-500"></div>
-      <div class="flex flex-wrap gap-2">
+      <div
+        class="mx-4 my-2 hidden w-1 self-stretch rounded-full bg-neutral-500 sm:block"
+      ></div>
+      <div
+        class="grid w-full grid-cols-3 gap-4 sm:flex sm:w-auto sm:flex-wrap sm:gap-2"
+      >
         <Highscore
           v-for="highscore in capitalHighscores"
           :key="highscore.region"
@@ -28,7 +32,7 @@
     <div class="my-4 h-1 w-full rounded-full bg-neutral-500"></div>
 
     <div
-      class="flex w-full flex-row items-center justify-center gap-8 rounded-lg"
+      class="flex w-full flex-col items-center justify-center gap-4 rounded-lg sm:flex-row sm:gap-8"
     >
       <Highscore
         key="total"
@@ -38,8 +42,12 @@
         :time="totalFlagTime"
         :to="null"
       />
-      <div class="mx-4 my-2 w-1 self-stretch rounded-full bg-neutral-500"></div>
-      <div class="flex flex-wrap gap-2">
+      <div
+        class="mx-4 my-2 hidden w-1 self-stretch rounded-full bg-neutral-500 sm:block"
+      ></div>
+      <div
+        class="grid w-full grid-cols-3 gap-4 sm:flex sm:w-auto sm:flex-wrap sm:gap-2"
+      >
         <Highscore
           v-for="highscore in flagHighscores"
           :key="highscore.region"

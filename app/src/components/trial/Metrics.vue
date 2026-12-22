@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex flex-row items-center justify-between gap-8 text-xl text-neutral-500"
+    class="flex flex-row items-center justify-between gap-4 text-xl text-neutral-500 sm:gap-8"
   >
     <div class="text-right">
       {{ padEmpty(correct + error, 5 - digitLength) }}/{{ length }}
