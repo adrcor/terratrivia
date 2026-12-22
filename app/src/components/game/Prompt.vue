@@ -1,6 +1,7 @@
 <template>
   <div
     class="weight-bold text-2xl text-neutral-300"
+    :class="{ 'flex h-18 items-center sm:h-24': mode === 'flags' }"
     v-if="status === 'countdown'"
   >
     {{ countdown }}
