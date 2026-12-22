@@ -3,8 +3,8 @@
     v-if="trialResult"
     class="flex w-full flex-col items-center justify-center gap-2 text-white"
   >
-    <Summary :trial-result="trialResult" />
-    <div class="mt-8 flex flex-row items-center">
+    <Summary :trial-result="trialResult" :previous-best="previousBest" />
+    <div class="mt-8 mb-4 flex flex-row items-center">
       <ShortcutTooltip text="metric" kbd="m" @trigger="nextMetric">
         <UTabs
           :items="metricItems"
@@ -39,6 +39,7 @@ const auth = useAuthStore();
 
 defineProps<{
   trialResult: TrialResult | TrialResultLocal;
+  previousBest?: { correct: number; time: number } | null;
 }>();
 
 const metricItems = [

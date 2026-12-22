@@ -17,9 +17,6 @@
   >
     {{ pair.prompt }}
   </div>
-  <div class="weight-bold text-2xl text-neutral-500" v-else>
-    press <span class="text-neutral-300 underline">tab</span> to start
-  </div>
 </template>
 
 <script setup lang="ts">

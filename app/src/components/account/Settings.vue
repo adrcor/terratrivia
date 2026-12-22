@@ -63,7 +63,7 @@
       <div
         class="flex flex-col items-center gap-4 sm:flex-row sm:justify-between sm:gap-2"
       >
-        <Options :show="true" />
+        <Options />
         <UButton
           class="text-center sm:self-end"
           @click="onResetPractice"

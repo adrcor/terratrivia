@@ -1,20 +1,11 @@
 <template>
-  <UTooltip
-    :text="text"
-    :kbds="[kbd]"
-    :delay-duration="200"
-    :content="{ side }"
-    :ui="{
-      content: 'text-sm bg-neutral-950 outline-1 outline-neutral-700',
-      kbdsSize: 'md',
-    }"
-  >
+  <AppTooltip :label="text" :kbd="kbd" :side="side">
     <slot />
-  </UTooltip>
+  </AppTooltip>
 </template>
 
 <script setup lang="ts">
-import UTooltip from "@nuxt/ui/components/Tooltip.vue";
+import AppTooltip from "@/components/AppTooltip.vue";
 import { onMounted, onUnmounted } from "vue";
 
 const props = withDefaults(

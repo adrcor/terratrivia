@@ -47,7 +47,7 @@ const { width } = useWindowSize();
 
 useKeydown({
   Escape: () => {
-    if (!status.running && route.name != "home") {
+    if (!status.running && !status.handlesEscape && route.name != "home") {
       router.push("/");
     }
   },
