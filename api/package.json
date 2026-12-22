@@ -1,5 +1,6 @@
 {
   "name": "server",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "bun run --hot cmd/api.ts",
     "check": "bunx tsc --noEmit",
