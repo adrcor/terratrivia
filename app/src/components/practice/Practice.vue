@@ -9,7 +9,6 @@
       <Metrics :practice="practice" />
       <Grid :unit="practice.unit.value" />
       <Controls status="idle" @start="start" />
-      <GameHint status="idle" />
     </div>
     <div
       v-else
@@ -34,11 +33,10 @@
         @stop="reset"
         @reveal="revealed = true"
       />
-      <GameHint
+      <RevealHint
         :expected="practice.pair.value?.expected || ''"
         :revealed="revealed"
-        :status="practice.status.value"
-        :show-reveal="showRevealHint"
+        :show="showRevealHint"
       />
     </div>
   </FadeTransition>
@@ -48,11 +46,11 @@
 <script setup lang="ts">
 import FadeTransition from "@/components/FadeTransition.vue";
 import Controls from "@/components/game/Controls.vue";
-import GameHint from "@/components/game/GameHint.vue";
 import GameInput from "@/components/game/GameInput.vue";
 import KeyboardProxy from "@/components/game/KeyboardProxy.vue";
 import Options from "@/components/game/Options.vue";
 import Prompt from "@/components/game/Prompt.vue";
+import RevealHint from "@/components/game/RevealHint.vue";
 import Grid from "@/components/practice/Grid.vue";
 import Metrics from "@/components/practice/Metrics.vue";
 import { useKeydown } from "@/composables/keydown";

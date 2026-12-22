@@ -11,6 +11,8 @@ export default defineConfig({
     tailwindcss(),
     ui({
       dts: false,
+      // the app is dark only: keep the `dark` class set in index.html
+      colorMode: false,
       ui: {
         colors: { primary: "terra", neutral: "neutral" },
         // iOS zooms in on inputs smaller than 16px

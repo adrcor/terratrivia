@@ -1,11 +1,18 @@
 <template>
+  <!-- not v-model: it waits for a keyboard's word in progress to be finished,
+  so some keyboards (Samsung) would only validate an answer after a space -->
   <input
     ref="refInput"
     class="weight-bold h-12 w-full rounded-md px-4 text-center text-xl text-neutral-300 caret-neutral-300 outline-none"
     @blur="focus"
     @paste.prevent
-    v-model="message"
+    :value="message"
+    @input="message = ($event.target as HTMLInputElement).value"
     placeholder=""
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
   />
 </template>
 

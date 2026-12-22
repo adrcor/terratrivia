@@ -3,7 +3,7 @@
     <div
       :class="[
         'flex flex-col items-center',
-        'min-h-screen select-none',
+        'min-h-dvh select-none',
         'weight-default bg-neutral-950 font-mono text-white sm:pl-4',
       ]"
     >
