@@ -16,13 +16,19 @@ import { ResultAsync } from "neverthrow";
 // App
 // ============================================================================
 
+// A request's log line without its secrets: no query (Google's sign-in code), nor a password
+// reset's token
+function withoutSecrets(line: string) {
+  return line.replace(/\?\S*/g, "").replace(/(\/reset-password\/)[^\s/]+/g, "$1***");
+}
+
 const withAuthAndDatabase = (h: Context) =>
   newMiddleware(h).andThen(withAuth).andThen(withDatabase);
 
 function newApi() {
   return (
     new Hono()
-      .use(logger())
+      .use(logger((line) => console.log(withoutSecrets(line))))
       .use(
         "*",
         cors({

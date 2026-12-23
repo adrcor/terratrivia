@@ -39,12 +39,14 @@
         />
       </div>
     </UForm>
-    <ErrorMessage :message="errorMsg" />
+    <GoogleButton />
+    <ErrorMessage :message="errorMsg" class="w-84 max-w-full text-center" />
   </div>
 </template>
 
 <script setup lang="ts">
 import ErrorMessage from "@/components/ErrorMessage.vue";
+import GoogleButton from "@/components/GoogleButton.vue";
 import Link from "@/components/Link.vue";
 import { useRouter } from "@/router";
 import { useAuthStore } from "@/stores/auth";

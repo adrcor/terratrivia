@@ -75,7 +75,35 @@
     <USeparator />
     <h2 class="weight-bold text-muted text-xl">account settings</h2>
     <div class="ml-4 flex flex-col gap-4">
-      <div class="flex flex-row justify-between gap-2">
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-row items-center justify-between gap-2">
+          <h3 class="weight-bold text-muted text-lg">sign-in methods</h3>
+          <div class="flex flex-row items-center gap-3">
+            <span v-if="methods?.includes('credential')" class="text-muted"
+              >password</span
+            >
+            <span
+              v-if="methods?.includes('google')"
+              class="text-muted flex items-center gap-1.5"
+              ><GoogleLogo />Google</span
+            >
+            <UButton
+              v-if="methods && !methods.includes('google')"
+              color="neutral"
+              variant="outline"
+              :loading="linking"
+              @click="onLinkGoogle"
+              ><GoogleLogo />link Google</UButton
+            >
+          </div>
+        </div>
+        <ErrorMessage :message="linkError" />
+      </div>
+      <!-- a Google-only account has no password to update -->
+      <div
+        v-if="!methods || methods.includes('credential')"
+        class="flex flex-row justify-between gap-2"
+      >
         <h3 class="weight-bold text-muted text-lg">update your password</h3>
         <UButton to="/update-password" class="self-end text-center"
           >update password</UButton
@@ -96,19 +124,41 @@
 </template>
 
 <script setup lang="ts">
+import ErrorMessage from "@/components/ErrorMessage.vue";
+import GoogleLogo from "@/components/GoogleLogo.vue";
 import Options from "@/components/game/Options.vue";
 import { useRouter } from "@/router";
 import { useAuthStore } from "@/stores/auth";
 import { PRESETS, type PresetName } from "@/stores/constants";
 import { usePracticeStore } from "@/stores/practice";
 import { useSettingsStore } from "@/stores/settings";
+import { googleError } from "@/utils/google-errors";
+import { notifyError } from "@/utils/toast";
 import UButton from "@nuxt/ui/components/Button.vue";
 import UCollapsible from "@nuxt/ui/components/Collapsible.vue";
 import UInputNumber from "@nuxt/ui/components/InputNumber.vue";
 import USeparator from "@nuxt/ui/components/Separator.vue";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
 
 const auth = useAuthStore();
+
+// how the account signs in; linking Google comes back here, with ?error=… if it didn't work
+const methods = ref<string[] | null>(null);
+const linking = ref(false);
+const linkError = ref(googleError(useRoute().query.error) ?? "");
+onMounted(() => auth.signInMethods().map((m) => (methods.value = m)));
+
+async function onLinkGoogle() {
+  linking.value = true;
+  linkError.value = "";
+  // on success, the browser leaves for Google's page
+  const result = await auth.linkGoogle();
+  if (result.isErr()) {
+    linking.value = false;
+    notifyError(result.error, "couldn't link Google");
+  }
+}
 const router = useRouter();
 const practice = usePracticeStore();
 const settings = useSettingsStore();
