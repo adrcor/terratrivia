@@ -56,7 +56,7 @@ import Metrics from "@/components/practice/Metrics.vue";
 import { useKeydown } from "@/composables/keydown";
 import { usePractice } from "@/composables/practice";
 import type { InputAnswer } from "@/types/common";
-import { ref, useTemplateRef } from "vue";
+import { onUnmounted, ref, useTemplateRef } from "vue";
 
 const practice = usePractice();
 const revealed = ref(false);
@@ -78,6 +78,9 @@ async function start() {
     console.error(result.error);
   }
 }
+
+// leaving the page mid-game stops it
+onUnmounted(reset);
 
 function reset() {
   practice.reset();

@@ -14,6 +14,7 @@
       to="mailto:contact@terratrivia.app"
       size="sm"
     />
+    <Link icon="anron-gestalt:shield" label="privacy" to="/privacy" size="sm" />
     <Link
       icon="anron-gestalt:code"
       :label="VERSION"

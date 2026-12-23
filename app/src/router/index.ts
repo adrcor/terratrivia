@@ -2,6 +2,7 @@ import { useAuthStore } from "@/stores/auth";
 import Account from "@/views/Account.vue";
 import NotFound from "@/views/NotFound.vue";
 import Practice from "@/views/Practice.vue";
+import Privacy from "@/views/Privacy.vue";
 import Trial from "@/views/Trial.vue";
 import TrialResult from "@/views/TrialResult.vue";
 import ForgotPassword from "@/views/auth/ForgotPassword.vue";
@@ -66,6 +67,11 @@ const router = createRouter({
       name: "trial-result",
       component: TrialResult,
       meta: { requiresAuth: true },
+    },
+    {
+      path: "/privacy",
+      name: "privacy",
+      component: Privacy,
     },
     {
       path: "/:pathMatch(.*)*",
