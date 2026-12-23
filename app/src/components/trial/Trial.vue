@@ -114,7 +114,11 @@ watch(
   () => trial.status.value === "done",
   (done) => (statusStore.handlesEscape = done),
 );
-onUnmounted(() => (statusStore.handlesEscape = false));
+// leaving the page mid-run stops it
+onUnmounted(() => {
+  statusStore.handlesEscape = false;
+  reset();
+});
 
 function reset() {
   timer.reset();

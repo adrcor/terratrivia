@@ -79,6 +79,7 @@ export function usePractice(): Practice {
   }
 
   function reset(): void {
+    statusStore.running = false;
     status.value = "idle";
     countdown.value = null;
     pairCursor.reset();
