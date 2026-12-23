@@ -29,4 +29,4 @@ export const GOOGLE =
     : null;
 export const EMAIL_FROM = env.EMAIL_FROM;
 export const EMAIL_REPLY_TO = env.EMAIL_REPLY_TO;
-export const VERSION = "v1.3.3";
+export const VERSION = "v1.4.0";
