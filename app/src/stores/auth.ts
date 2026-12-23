@@ -62,6 +62,36 @@ export const useAuthStore = defineStore("auth", () => {
     );
   }
 
+  function signInWithGoogle() {
+    const origin = window.location.origin;
+    return fromAuth(
+      authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${origin}/`,
+        errorCallbackURL: `${origin}/login`,
+      }),
+    ).map(() => undefined);
+  }
+
+  /** Links Google to the signed-in account, coming back to the settings. */
+  function linkGoogle() {
+    const url = `${window.location.origin}/account?tab=settings`;
+    return fromAuth(
+      authClient.linkSocial({
+        provider: "google",
+        callbackURL: url,
+        errorCallbackURL: url,
+      }),
+    ).map(() => undefined);
+  }
+
+  /** How the account signs in: "credential" (a password), "google". */
+  function signInMethods() {
+    return fromAuth(authClient.listAccounts()).map((accounts) =>
+      accounts.map((a) => a.providerId),
+    );
+  }
+
   function signUp(emailArg: string, password: string) {
     return fromAuth(
       authClient.signUp.email({
@@ -105,6 +135,9 @@ export const useAuthStore = defineStore("auth", () => {
     sync,
     clear,
     signIn,
+    signInWithGoogle,
+    linkGoogle,
+    signInMethods,
     signUp,
     signOut,
     changePassword,
