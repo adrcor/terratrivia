@@ -1,6 +1,6 @@
 {
   "prefix": "anron-gestalt",
-  "lastModified": 1797970448,
+  "lastModified": 1797982604,
   "icons": {
     "atom": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M12 19.59c-1.428-.855-2.878-1.983-4.243-3.348C3.071 11.556 1.172 5.858 3.515 3.514s8.041-.443 12.728 4.243 6.586 10.385 4.242 12.728C19.314 21.657 17.304 21.767 15 21M12 4.409c3.477-2.085 6.824-2.556 8.485-.895 2.343 2.344.444 8.042-4.242 12.728-4.686 4.687-10.385 6.586-12.728 4.243S3.07 12.443 7.757 7.757Q8.15 7.365 8.55 7M12 12h.01m.49 0a.5.5 0 11-1 0 .5.5 0 011 0\"/>"
@@ -40,6 +40,9 @@
     },
     "rotate-ccw": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M2 7.5V4m0 3.5S5.333 2 12 2a9.98 9.98 0 0110 10c0 5.523-4.477 10-10 10a9.96 9.96 0 01-5-1.338M2 7.5h3.5M4 18a9.96 9.96 0 01-2-6\"/>"
+    },
+    "shield": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M21 6v7.575c0 1.252 0 1.878-.173 2.447a4 4 0 01-.737 1.377c-.377.459-.898.806-1.94 1.5l-3.487 2.326c-.963.641-1.444.962-1.964 1.087-.46.11-.938.11-1.398 0-.52-.125-1.001-.446-1.964-1.087L5.85 18.9c-1.042-.695-1.563-1.042-1.94-1.5a4 4 0 01-.737-1.378C3 15.453 3 14.827 3 13.575V8.119c0-1.129 0-1.693.178-2.186a3 3 0 01.747-1.15c.378-.362.894-.591 1.926-1.05L9.4 2.155c.957-.425 1.435-.638 1.933-.722a4 4 0 011.332 0c.498.084.976.297 1.933.722L16.5 3\"/>"
     },
     "speed": {
       "body": "<g fill=\"none\"><g clip-path=\"url(#svgID0)\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M2 16h5m-3 3h6m-7-6a9 9 0 0114-7.484M7 22h5a9 9 0 008.065-13M14 1h-4m2 9v4\"/></g><defs><clipPath id=\"svgID0\"><path fill=\"#fff\" d=\"M0 0h24v24H0z\"/></clipPath></defs></g>"
